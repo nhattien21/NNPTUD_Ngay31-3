@@ -15,11 +15,11 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // mount messages routes
 app.use('/messages', messagesRouter);
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3002;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/messages';
 
 mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
-  .then(() => {
+  .then(() => { 
     console.log('Connected to MongoDB');
     app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
   })
