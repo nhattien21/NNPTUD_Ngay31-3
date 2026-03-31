@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Messages API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Send text message",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "user1" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"to\": \"user2\", \"text\": \"Hello from user1\" }"
+        },
+        "url": { "raw": "http://localhost:3000/messages", "host": ["http://localhost:3000"], "path": ["messages"] }
+      }
+    },
+    {
+      "name": "Send file message (multipart)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "x-user-id", "value": "user1" } ],
+        "body": { "mode": "formdata", "formdata": [ { "key": "to", "value": "user2", "type": "text" }, { "key": "file", "type": "file" } ] },
+        "url": { "raw": "http://localhost:3000/messages", "host": ["http://localhost:3000"], "path": ["messages"] }
+      }
+    },
+    {
+      "name": "Get conversation",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "x-user-id", "value": "user1" } ],
+        "url": { "raw": "http://localhost:3000/messages/user2", "host": ["http://localhost:3000"], "path": ["messages","user2"] }
+      }
+    },
+    {
+      "name": "Get latest per user",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "x-user-id", "value": "user1" } ],
+        "url": { "raw": "http://localhost:3000/messages", "host": ["http://localhost:3000"], "path": ["messages"] }
+      }
+    }
+  ]
+}
